@@ -41,8 +41,8 @@ public class ControlRoom {
 	}
 	
 	@GetMapping("/get-all")
-	public List<TodoModel> getAll(){
-		return service.findAll();
+	public List<TodoModel> getAll(Authentication auth){
+		return service.findAll(auth.getName());
 	}
 	
 	@PostMapping("/post-user")

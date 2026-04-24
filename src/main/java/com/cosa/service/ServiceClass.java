@@ -92,8 +92,9 @@ public class ServiceClass implements IService,UserDetailsService{
 	}
 
 	@Override
-	public List<TodoModel> findAll() {
-		return repo.findAll();
+	public List<TodoModel> findAll(String username) {
+		UserModel user = repoUser.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("user not found with name " + username));
+        return repo.findByUser(user);
 	}
 
 	

@@ -25,5 +25,5 @@ public interface IService {
 
 	ResponseEntity<String> updateTitle(Integer id, String msg);
 	
-	List<TodoModel> findAll();
+	List<TodoModel> findAll(String username);
 }
