@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
@@ -21,6 +23,10 @@ public class TodoModel {
 	@Column(nullable = false)
 	@NotBlank
 	private String des;
+	
+	@ManyToOne
+	@JoinColumn(name="user_id")
+	private UserModel user;
 
 	public Integer getId() {
 		return id;
@@ -51,11 +57,15 @@ public class TodoModel {
 		// TODO Auto-generated constructor stub
 	}
 
-	public TodoModel(Integer id, @NotBlank String title, @NotBlank String des) {
+	public TodoModel(UserModel user, @NotBlank String title, @NotBlank String des) {
 		super();
-		this.id = id;
+		this.user = user;
 		this.title = title;
 		this.des = des;
 	}
+
+	
+
+	
 	
 }
